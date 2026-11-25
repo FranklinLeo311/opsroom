@@ -1,0 +1,65 @@
+modules:
+  jira:issuePanel:
+    - key: opsroom-signal-panel
+      resource: issue
+      resolver:
+        function: resolver
+      render: native
+      title: Opsroom signals
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueContext:
+    - key: opsroom-signal-context
+      resource: issue
+      resolver:
+        function: resolver
+      render: native
+      title: Opsroom signals
+      label: Opsroom signals
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: opsroom-ops-room
+      resource: opsroom
+      resolver:
+        function: resolver
+      render: native
+      title: Ops Room
+  jira:adminPage:
+    - key: opsroom-admin
+      resource: admin
+      resolver:
+        function: resolver
+      render: native
+      title: Opsroom ladder
+  scheduledTrigger:
+    - key: opsroom-escalator
+      function: escalator
+      interval: hour
+  webtrigger:
+    - key: opsroom-ops-trigger
+      function: ops-trigger
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: escalator
+      handler: index.escalate
+    - key: ops-trigger
+      handler: index.opsTrigger
+resources:
+  - key: issue
+    path: src/frontend/index.jsx
+  - key: opsroom
+    path: src/frontend/opsroom.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c016a32c-b2d1-45da-8365-63184311df6c
